@@ -1,0 +1,65 @@
+table Scenarios
+
+	/// Assumption. Needs one scenario and one shipping payer.
+	measure 'Profit per order' = IF(HASONEVALUE(Scenarios[scenario_key]), SUM(Scenarios[profit_per_order]))
+		formatString: \$0.00
+
+	/// Assumption. Above this, a click that brings a new visitor loses money within 14 days.
+	measure 'Most a click can cost' = IF(HASONEVALUE(Scenarios[scenario_key]), SUM(Scenarios[break_even_cost_per_click]))
+		formatString: \$0.00
+
+	/// Assumption. Public benchmark for the chosen scenario.
+	measure 'Benchmark cost per click' = IF(HASONEVALUE(Scenarios[scenario_key]), SUM(Scenarios[assumed_cost_per_click]))
+		formatString: \$0.00
+
+	column scenario_key
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: scenario_key
+
+	column scenario
+		dataType: string
+		summarizeBy: none
+		sourceColumn: scenario
+		sortByColumn: scenario_order
+
+	column scenario_order
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: scenario_order
+
+	column shipping_paid_by
+		dataType: string
+		summarizeBy: none
+		sourceColumn: shipping_paid_by
+
+	column profit_per_order
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: profit_per_order
+
+	column break_even_cost_per_click
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: break_even_cost_per_click
+
+	column assumed_cost_per_click
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: assumed_cost_per_click
+
+	partition Scenarios = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "scenarios.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					EmptyAsNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Types = Table.TransformColumnTypes(EmptyAsNull, {{"scenario_key", type text}, {"scenario", type text}, {"scenario_order", Int64.Type}, {"shipping_paid_by", type text}, {"profit_per_order", type number}, {"break_even_cost_per_click", type number}, {"assumed_cost_per_click", type number}}, "en-US")
+				in
+					Types

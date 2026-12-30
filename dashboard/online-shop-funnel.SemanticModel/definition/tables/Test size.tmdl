@@ -1,0 +1,56 @@
+table 'Test size'
+
+	/// 5% significance, 80% power.
+	measure 'Visitors per group' = SUM('Test size'[visitors_per_group])
+		formatString: #,0
+
+	/// Days until enough visitors reach the cart. Add 14 days to follow them.
+	measure 'Days to fill' = SUM('Test size'[days_to_fill])
+		formatString: #,0
+
+	column relative_lift
+		dataType: double
+		formatString: 0%
+		summarizeBy: none
+		sourceColumn: relative_lift
+
+	column buys_today
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: buys_today
+
+	column buys_with_fix
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: buys_with_fix
+
+	column visitors_per_group
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: visitors_per_group
+
+	column cart_visitors_per_day
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: cart_visitors_per_day
+
+	column days_to_fill
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: days_to_fill
+
+	partition 'Test size' = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "test_size.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					EmptyAsNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Types = Table.TransformColumnTypes(EmptyAsNull, {{"relative_lift", type number}, {"buys_today", type number}, {"buys_with_fix", type number}, {"visitors_per_group", Int64.Type}, {"cart_visitors_per_day", type number}, {"days_to_fill", Int64.Type}}, "en-US")
+				in
+					Types

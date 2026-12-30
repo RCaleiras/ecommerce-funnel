@@ -1,0 +1,2 @@
+/// Folder with the CSV files, ending in a backslash. Change it to where you cloned the project.
+expression DataFolder = "C:\p1-ecommerce\dashboard\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]

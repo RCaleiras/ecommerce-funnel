@@ -1,0 +1,9 @@
+visit_type,step_order,step,visits,lost,followed,ordered_later
+First visit,1,Cart,8473,5468,4642,244
+First visit,2,Checkout,3741,1812,1615,29
+First visit,3,Payment details,1930,582,462,75
+First visit,4,Purchase,1348,,,
+Returning,1,Cart,6103,3438,2877,378
+Returning,2,Checkout,3691,670,548,58
+Returning,3,Payment details,3021,745,605,153
+Returning,4,Purchase,2277,,,

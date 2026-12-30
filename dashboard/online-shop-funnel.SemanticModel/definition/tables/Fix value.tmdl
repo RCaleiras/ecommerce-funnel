@@ -1,0 +1,56 @@
+table 'Fix value'
+
+	/// Assumption. Profit in 67 days if 10% fewer visits were lost at this step.
+	measure 'Extra profit' = IF(HASONEVALUE(Scenarios[scenario_key]), SUM('Fix value'[extra_profit]))
+		formatString: \$#,0
+
+	/// Orders in 67 days if 10% fewer visits were lost at this step.
+	measure 'Extra orders' = IF(HASONEVALUE(Scenarios[scenario_key]), SUM('Fix value'[extra_orders]))
+		formatString: #,0
+
+	column scenario_key
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: scenario_key
+
+	column step_order
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: step_order
+
+	column fix
+		dataType: string
+		summarizeBy: none
+		sourceColumn: fix
+		sortByColumn: step_order
+
+	column extra_orders
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: extra_orders
+
+	column extra_sales
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: extra_sales
+
+	column extra_profit
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: extra_profit
+
+	partition 'Fix value' = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "fix_value.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					EmptyAsNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Types = Table.TransformColumnTypes(EmptyAsNull, {{"scenario_key", type text}, {"step_order", Int64.Type}, {"fix", type text}, {"extra_orders", type number}, {"extra_sales", type number}, {"extra_profit", type number}}, "en-US")
+				in
+					Types

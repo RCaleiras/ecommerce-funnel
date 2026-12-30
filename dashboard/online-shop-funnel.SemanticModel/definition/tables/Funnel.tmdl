@@ -1,0 +1,85 @@
+table Funnel
+
+	/// Visits that recorded this step.
+	measure 'Visits at step' = SUM(Funnel[visits])
+		formatString: #,0
+
+	/// Visits with a cart, 2020-11-26 to 2021-01-31.
+	measure 'Visits with a cart' = CALCULATE(SUM(Funnel[visits]), Funnel[step] = "Cart")
+		formatString: #,0
+
+	/// Visits that recorded this step and none after it.
+	measure 'Visits lost' = SUM(Funnel[lost])
+		formatString: #,0
+
+	/// Visits lost, as a share of the visits at the same step.
+	measure 'Lost share' = DIVIDE([Visits lost], CALCULATE(SUM(Funnel[visits]), KEEPFILTERS(Funnel[step] <> "Purchase")))
+		formatString: 0%
+
+	/// Share of the visits with a cart that never reach the checkout.
+	measure 'Lost at the cart' = CALCULATE([Lost share], Funnel[step] = "Cart")
+		formatString: 0%
+
+	/// Share of the lost visits followed by an order in the next 14 days. Only visits with 14 days of data after them.
+	measure 'Ordered later' = DIVIDE(SUM(Funnel[ordered_later]), SUM(Funnel[followed]))
+		formatString: 0%
+
+	/// Same, for the visits lost at the cart.
+	measure 'Cart ordered later' = CALCULATE([Ordered later], Funnel[step] = "Cart")
+		formatString: 0%
+
+	/// Visits with a purchase.
+	measure 'Visits that buy' = CALCULATE(SUM(Funnel[visits]), Funnel[step] = "Purchase")
+		formatString: #,0
+
+	column visit_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: visit_type
+
+	column step_order
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: step_order
+
+	column step
+		dataType: string
+		summarizeBy: none
+		sourceColumn: step
+		sortByColumn: step_order
+
+	column visits
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: visits
+
+	column lost
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: lost
+
+	column followed
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: followed
+
+	column ordered_later
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ordered_later
+
+	partition Funnel = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "funnel_steps.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					EmptyAsNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+					Types = Table.TransformColumnTypes(EmptyAsNull, {{"visit_type", type text}, {"step_order", Int64.Type}, {"step", type text}, {"visits", Int64.Type}, {"lost", Int64.Type}, {"followed", Int64.Type}, {"ordered_later", Int64.Type}}, "en-US")
+				in
+					Types

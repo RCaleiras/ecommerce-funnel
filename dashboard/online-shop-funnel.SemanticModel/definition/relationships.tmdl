@@ -1,0 +1,3 @@
+relationship 1078e0bf-b2d4-5ffd-bd18-e6a5a7154ad3
+	fromColumn: 'Fix value'.scenario_key
+	toColumn: Scenarios.scenario_key

@@ -1,0 +1,7 @@
+scenario_key,scenario,scenario_order,shipping_paid_by,profit_per_order,break_even_cost_per_click,assumed_cost_per_click
+Pessimistic | Customer,Pessimistic,1,Customer,14.8698,0.214,1.16
+Pessimistic | Shop,Pessimistic,1,Shop,1.6698,0.024,1.16
+Central | Customer,Central,2,Customer,19.7887,0.2847,0.69
+Central | Shop,Central,2,Shop,12.1487,0.1748,0.69
+Optimistic | Customer,Optimistic,3,Customer,26.7112,0.3844,0.4
+Optimistic | Shop,Optimistic,3,Shop,21.6712,0.3118,0.4
