@@ -12,6 +12,7 @@ clean-targets: ["target", "dbt_packages"]
 vars:
   # The cart is only recorded every day from this date (docs/data_quality.md, problem 1).
   funnel_start_date: "2020-11-26"
+  product_end_date: "2021-01-25"  # last day on which orders still name their products
   # Days a visitor gets to come back and buy after leaving a cart.
   cart_follow_up_days: 14
 

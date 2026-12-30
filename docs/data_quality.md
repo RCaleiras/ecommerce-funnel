@@ -24,6 +24,7 @@ The number in brackets is the query in `sql/profiling/`.
 | 12 | The device shows no relation with behaviour | Every step is within two points between desktop and mobile, which is unusual for a shop | No conclusion is drawn from it. It may be scrambled too |
 | 13 | "Add to cart" carries the list of the page, not the product chosen | 91% of the events have exactly 12 products [19] | It counts as "a cart was used"; there are no carts by product |
 | 14 | The channel does not match other traces of the origin | The mark of an ad click is in 25% of paid search visits, and also in 23% of organic and 21% of direct ones [20] | Channels are not compared. Question 2 cannot be answered |
+| 15 | Orders of the last six days lost the names of their products | 26 to 31 January: 50 of 282 purchases name a product, and none on the 31st [21] | The product analysis ends on 25 January. Counting those visits made every product look worse |
 
 ## Effect on the headline figures
 | | As recorded | After the decisions |

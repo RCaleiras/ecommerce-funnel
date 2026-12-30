@@ -26,13 +26,14 @@ of returning visitors in each one. Among first visits they all buy at 0.62% to 0
 disagrees with the trace an ad click leaves (problem 14). Ranking channels here would be inventing a result.
 
 ## 3. Which products are seen a lot and bought little?
-Linking pages to sales by title raised the coverage from 72% to 96% of page views, and from 67% to 85% of sales.
+Linking pages to sales by title raised the coverage from 72% to 96% of page views, and from 67% to 85% of sales. This part ends on
+25 January, because later orders lost the names of their products (problem 15).
 
-- **Some popular pages stopped selling.** The black Google leather strap hat had 892 visits in the period and no sale after 24 November,
-  after 38 orders that month. The blue one had 361 visits after its last sale on 9 December. The likely reason is that they were out of
-  stock, which the shop can check. At the typical rate (5.4 orders per 100 visits) the black hat alone would have had about 49 orders.
-- **Others sell, but at about half the typical rate:** Google Chrome Dinosaur Collectible (1,670 visits, 2.8 orders per 100), Google Dino
-  Game Tee (2,179, 2.9) and Google Utility BackPack (1,176, 3.3).
+- **Some popular pages stopped selling.** The black Google leather strap hat had 888 visits in the period and no sale after 24 November,
+  after 38 orders that month. The blue one had 357 visits after its last sale on 9 December. The likely reason is that they were out of
+  stock, which the shop can check. At the typical rate (5.3 orders per 100 visits) the black hat alone would have had about 47 orders.
+- **Others sell, but at about half the typical rate:** Google Chrome Dinosaur Collectible (1,519 visits, 2.9 orders per 100),
+  Google Land & Sea French Terry Sweatshirt (877, 2.9) and Google Infant Charcoal Onesie (826, 2.3).
 
 An order counts wherever the buyer saw the product, so the rate compares products; it is not a conversion rate.
 
@@ -49,8 +50,8 @@ The central range goes from "the shop pays for shipping" to "the customer pays".
 
 - **No cost assumption changes the order of the fixes**, because the profit per order is the same in the three. What can change it is the
   cost of each fix and how much it really achieves.
-- **Who pays for shipping matters most.** An average order (USD 69) leaves USD 12 if the shop pays and USD 20 if the customer does. The
-  margin comes next (USD 8 to 17).
+- **The shop should first find out who pays for shipping and its real margin.** An average order (USD 69) leaves USD 12 if the shop pays
+  for shipping and USD 20 if the customer does. The margin alone moves it between USD 8 and 17.
 - **Buying clicks to bring new visitors loses money in every scenario.** A new visitor brings 1.4 orders per 100 in 14 days, worth USD 0.02
   to 0.38 per click, and the lowest benchmark is USD 0.40. This counts only the first 14 days and assumes ad visitors behave like any
   other new visitor.

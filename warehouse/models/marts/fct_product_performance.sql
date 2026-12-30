@@ -1,11 +1,13 @@
--- One row per product: how often its page was seen and how much it sold. Funnel period only.
+-- One row per product: how often its page was seen and how much it sold. From the start of the funnel period to 2021-01-25.
+-- Problem 15: from 26 January most orders lost the names of their products, so counting those visits would make every product look worse.
 -- Problem 10: the page has no product code, so it is linked by a short list of known renames, then by title, then by address.
 -- Problem 13: carts are not here, because "add_to_cart" carries the whole list of the page and not the product chosen.
 WITH events AS (
-  SELECT * FROM {{ ref('stg_events') }} WHERE event_date >= DATE '{{ var("funnel_start_date") }}'
+  SELECT * FROM {{ ref('stg_events') }} 
+  WHERE event_date BETWEEN DATE '{{ var("funnel_start_date") }}' AND DATE '{{ var("product_end_date") }}'
 ),
 
--- All 92 days, because the last sale can be before the funnel period.
+-- From 1 November, because the last sale can be before the funnel period.
 order_lines AS (
   SELECT
     order_date,
@@ -16,7 +18,7 @@ order_lines AS (
     item.quantity AS units,
     item.item_revenue_in_usd AS revenue
   FROM {{ ref('fct_orders') }}, UNNEST(items) AS item
-  WHERE item.item_name != '(not set)'
+  WHERE item.item_name != '(not set)' AND order_date <= DATE '{{ var("product_end_date") }}'
 ),
 
 catalogue AS (

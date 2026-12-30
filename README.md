@@ -1,11 +1,11 @@
 # Where does an online shop lose sales, and what is each fix worth?
 
-**Status:** data quality, dbt models and analysis done (2026-12-30). Dashboard not started.
+**Status:** data quality, dbt models and analysis done (2026-12-30). Power BI dashboard built, waiting for review.
 
 ## Main results
 - **Most sales are lost at the cart:** 61% of the visits with a cart never reach the checkout, and only 8% of them order in the next 14 days.
 - **First visits are lost at the checkout:** 48% stop there, against 18% of returning visits.
-- **Popular pages stopped selling:** one hat had 892 visits after its last sale, probably because it was out of stock.
+- **Popular pages stopped selling:** one hat had 888 visits after its last sale, probably because it was out of stock.
 - **The cart is the first thing to fix under every cost assumption**, and an A/B test of it would take about six weeks.
 - **Channels, countries and devices are not compared:** checks showed that the obfuscation makes those labels unreliable.
 
@@ -32,6 +32,8 @@ Details and limits: `docs/findings.md`.
 - `sql/profiling/`: the queries behind it, numbered. Read only.
 - `docs/assumptions.md`: the margins and costs we assume, their sources and their limits.
 - `docs/findings.md`: the answers to the five questions.
+- `dashboard/`: the Power BI project and the aggregated data it reads.
+- `sql/dashboard/`: the queries that export that data.
 - `sql/analysis/`: test size and sensitivity, run on the dbt tables.
 - `warehouse/`: the dbt project (staging, facts and marts, with tests).
 
@@ -45,3 +47,16 @@ gcloud auth application-default login
 export ECOMMERCE_GCP_PROJECT=<your project>
 cd warehouse && ../.venv/Scripts/dbt build
 ```
+
+## Dashboard
+Open `dashboard/online-shop-funnel.pbip` in Power BI Desktop and press "Refresh now". It needs no Google account: it reads the small
+files in `dashboard/data/`. On another computer, first change the `DataFolder` parameter (Transform data, Edit parameters).
+
+| Page | Question it answers |
+|---|---|
+| Where sales are lost | At which step do visits stop, and who comes back? |
+| Products | Which products are seen a lot and bought little, or stopped selling? |
+| What a fix is worth | How much is each fix worth under each cost scenario, and how long would a test take? |
+| About the data | What can this data not say? |
+
+To update the data, run each query in `sql/dashboard/`, plus `sql/analysis/01_test_size.sql`, and save the result as CSV.
