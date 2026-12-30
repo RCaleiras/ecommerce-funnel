@@ -1,0 +1,74 @@
+version: 2
+
+seeds:
+  - name: assumptions
+    description: >
+      Costs and margins that are not in the Google data. Every value is an ASSUMPTION taken from a public benchmark, not a
+      figure of the shop. One row per assumption, scope and level. Reasons and limits: docs/assumptions.md.
+    config:
+      column_types:
+        assumption: string
+        applies_to: string
+        value_level: string
+        value: numeric
+        unit: string
+        source: string
+        source_url: string
+        source_period: string
+        note: string
+    columns:
+      - name: assumption
+        description: What is assumed.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - gross_margin_rate
+                  - paid_search_cost_per_click
+                  - shipping_cost
+                  - payment_fee_rate
+                  - payment_fee_fixed
+                  - return_rate
+      - name: applies_to
+        description: Product group (apparel, other_products), destination (united_states, international) or all.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [apparel, other_products, united_states, international, all]
+      - name: value_level
+        description: >
+          Size of the number, not how good it is for the shop: a high margin helps profit, a high cost hurts it.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [low, central, high]
+      - name: value
+        description: The assumed value, in the unit given by `unit`. Shares go from 0 to 1.
+        data_tests:
+          - not_null
+      - name: unit
+        description: share_of_sales, usd_per_order or usd_per_click.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [share_of_sales, usd_per_order, usd_per_click]
+      - name: source
+        description: Who published the figure.
+        data_tests:
+          - not_null
+      - name: source_url
+        description: Page the figure was read from (checked on 2026-12-30). Archived copy where the live page has changed.
+        data_tests:
+          - not_null
+      - name: source_period
+        description: Period the figure describes.
+        data_tests:
+          - not_null
+      - name: note
+        description: What exactly the figure measures.
+        data_tests:
+          - not_null

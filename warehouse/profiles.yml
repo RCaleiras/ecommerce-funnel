@@ -1,0 +1,13 @@
+# Safe to commit: no keys and no project ID. Log in once with:
+#   gcloud auth application-default login
+ecommerce:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('ECOMMERCE_GCP_PROJECT') }}"
+      dataset: ecommerce_dev
+      location: US
+      maximum_bytes_billed: 3000000000
+      threads: 4
