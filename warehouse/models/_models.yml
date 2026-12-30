@@ -82,7 +82,7 @@ models:
         data_tests: [not_null]
 
   - name: fct_product_performance
-    description: One row per product, page views against sales in the funnel period.
+    description: One row per product, page views against sales, 2020-11-26 to 2021-01-25 (problem 15).
     columns:
       - name: product_key
         data_tests: [unique, not_null]
@@ -92,7 +92,7 @@ models:
               arguments:
                 values: [apparel, other_products]
       - name: last_sold_on
-        description: Last sale in all 92 days. Empty if the product seen could not be linked to any sale.
+        description: Last sale from 2020-11-01 to 2021-01-25. Empty if the product seen could not be linked to any sale.
 
   - name: mart_funnel
     description: >
@@ -109,7 +109,7 @@ models:
         data_tests: [not_null]
 
   - name: mart_fix_value
-    description: ASSUMPTION-BASED. Value of losing 10% fewer visits at each step, over the 67 days of the funnel period.
+    description: ASSUMPTION-BASED. Value of losing 10% fewer visitors at each step, over the 67 days of the funnel period.
     columns:
       - name: extra_profit
         data_tests: [not_null]

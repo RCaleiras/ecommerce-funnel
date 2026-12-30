@@ -1,15 +1,27 @@
--- Question 4: what it is worth to stop losing 1 in 10 of the visits lost at each step. ASSUMPTION-BASED.
+-- Question 4: what it is worth to stop losing 1 in 10 of the visitors lost at each step. ASSUMPTION-BASED.
 -- "1 in 10" is the same yardstick for the three steps, to compare them. It is not a forecast of what a fix achieves.
 {% set loss_reduction = 0.10 %}
-WITH later AS (
-  SELECT step_order, stopped_after, COUNTIF(ordered_later) / COUNT(*) AS ordered_later_rate
+-- It counts people and not visits: someone who leaves three carts is one lost customer, not three.
+WITH lost_visitors AS (
+  SELECT
+    step_order,
+    stopped_after,
+    visitor_id,
+    -- One stop with 14 days after it, or one stop followed by an order, is enough for the person.
+    LOGICAL_OR(has_full_follow_up) AS has_full_follow_up,
+    LOGICAL_OR(ordered_later) AS ordered_later
   FROM {{ ref('fct_abandonments') }}
-  WHERE has_full_follow_up
-  GROUP BY step_order, stopped_after
+  GROUP BY step_order, stopped_after, visitor_id
 ),
 
 stops AS (
-  SELECT step_order, COUNT(*) AS lost_sessions FROM {{ ref('fct_abandonments') }} GROUP BY step_order
+  SELECT
+    step_order,
+    stopped_after,
+    COUNT(*) AS lost_visitors,
+    COUNTIF(ordered_later AND has_full_follow_up) / COUNTIF(has_full_follow_up) AS ordered_later_rate
+  FROM lost_visitors
+  GROUP BY step_order, stopped_after
 ),
 
 -- A visit saved at one step can still be lost at the next ones.
@@ -26,13 +38,12 @@ onward AS (
 extra_orders AS (
   SELECT
     stops.step_order,
-    later.stopped_after,
-    stops.lost_sessions,
-    later.ordered_later_rate,
+    stops.stopped_after,
+    stops.lost_visitors,
+    stops.ordered_later_rate,
     onward.buys_after_next_step,
-    stops.lost_sessions * (1 - later.ordered_later_rate) * {{ loss_reduction }} * onward.buys_after_next_step AS extra_orders
+    stops.lost_visitors * (1 - stops.ordered_later_rate) * {{ loss_reduction }} * onward.buys_after_next_step AS extra_orders
   FROM stops
-  INNER JOIN later USING (step_order)
   INNER JOIN onward USING (step_order)
 )
 

@@ -48,7 +48,15 @@ table 'Test size'
 		mode: import
 		source =
 				let
-					Source = Csv.Document(File.Contents(DataFolder & "test_size.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					// Copied from dashboard/data/test_size.csv by dashboard/embed_data.py
+					Lines = {
+						"relative_lift,buys_today,buys_with_fix,visitors_per_group,cart_visitors_per_day,days_to_fill",
+						"0.05,0.2141,0.2248,23471,179.0,262",
+						"0.1,0.2141,0.2355,5967,179.0,67",
+						"0.15,0.2141,0.2462,2695,179.0,31",
+						"0.2,0.2141,0.2569,1539,179.0,18"
+					},
+					Source = Csv.Document(Text.Combine(Lines, "#(lf)"), [Delimiter = ",", QuoteStyle = QuoteStyle.Csv]),
 					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 					EmptyAsNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
 					Types = Table.TransformColumnTypes(EmptyAsNull, {{"relative_lift", type number}, {"buys_today", type number}, {"buys_with_fix", type number}, {"visitors_per_group", Int64.Type}, {"cart_visitors_per_day", type number}, {"days_to_fill", Int64.Type}}, "en-US")

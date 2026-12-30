@@ -1,12 +1,12 @@
 # Where does an online shop lose sales, and what is each fix worth?
 
-**Status:** data quality, dbt models and analysis done (2026-12-30). Power BI dashboard built, waiting for review.
+**Status:** data quality, dbt models and analysis done (2026-12-30). Power BI dashboard built and checked.
 
 ## Main results
 - **Most sales are lost at the cart:** 61% of the visits with a cart never reach the checkout, and only 8% of them order in the next 14 days.
 - **First visits are lost at the checkout:** 48% stop there, against 18% of returning visits.
 - **Popular pages stopped selling:** one hat had 888 visits after its last sale, probably because it was out of stock.
-- **The cart is the first thing to fix under every cost assumption**, and an A/B test of it would take about six weeks.
+- **The cart is the first thing to fix under every cost assumption**, and an A/B test of it would take about seven weeks.
 - **Channels, countries and devices are not compared:** checks showed that the obfuscation makes those labels unreliable.
 
 Details and limits: `docs/findings.md`.
@@ -14,6 +14,8 @@ Details and limits: `docs/findings.md`.
 > Data: a Google Analytics 4 sample from the Google Merchandise Store, **obfuscated by Google**, 2020-11-01 to 2021-01-31.
 > Google warns that it holds placeholder values and that its internal consistency is limited. Costs and margins are not in
 > it: where this project uses them, they are assumptions and are labelled as such.
+
+![The dashboard, with its filters in use](docs/images/dashboard.gif)
 
 ## Business questions
 1. At which step between seeing a product and paying are most sales lost, and for whom?
@@ -49,8 +51,8 @@ cd warehouse && ../.venv/Scripts/dbt build
 ```
 
 ## Dashboard
-Open `dashboard/online-shop-funnel.pbip` in Power BI Desktop and press "Refresh now". It needs no Google account: it reads the small
-files in `dashboard/data/`. On another computer, first change the `DataFolder` parameter (Transform data, Edit parameters).
+Open `dashboard/online-shop-funnel.pbip` in Power BI Desktop and press "Refresh now". It needs no account and no settings: the
+aggregated data is inside the project, copied from `dashboard/data/`.
 
 | Page | Question it answers |
 |---|---|
@@ -59,4 +61,14 @@ files in `dashboard/data/`. On another computer, first change the `DataFolder` p
 | What a fix is worth | How much is each fix worth under each cost scenario, and how long would a test take? |
 | About the data | What can this data not say? |
 
-To update the data, run each query in `sql/dashboard/`, plus `sql/analysis/01_test_size.sql`, and save the result as CSV.
+### Where sales are lost
+![Funnel page: 61% of the visits with a cart never reach the checkout](docs/images/1-where-sales-are-lost.png)
+
+### Products
+![Products page: popular products that stopped selling](docs/images/2-products.png)
+
+### What a fix is worth
+![Fix value page: the cart is worth the most in the central scenario](docs/images/3-what-a-fix-is-worth.png)
+
+To update the data, run each query in `sql/dashboard/`, plus `sql/analysis/01_test_size.sql`, save the results as CSV in
+`dashboard/data/` and run `python dashboard/embed_data.py`.

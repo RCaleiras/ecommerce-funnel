@@ -57,7 +57,17 @@ table Scenarios
 		mode: import
 		source =
 				let
-					Source = Csv.Document(File.Contents(DataFolder & "scenarios.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					// Copied from dashboard/data/scenarios.csv by dashboard/embed_data.py
+					Lines = {
+						"scenario_key,scenario,scenario_order,shipping_paid_by,profit_per_order,break_even_cost_per_click,assumed_cost_per_click",
+						"Pessimistic | Customer,Pessimistic,1,Customer,14.8698,0.214,1.16",
+						"Pessimistic | Shop,Pessimistic,1,Shop,1.6698,0.024,1.16",
+						"Central | Customer,Central,2,Customer,19.7887,0.2847,0.69",
+						"Central | Shop,Central,2,Shop,12.1487,0.1748,0.69",
+						"Optimistic | Customer,Optimistic,3,Customer,26.7112,0.3844,0.4",
+						"Optimistic | Shop,Optimistic,3,Shop,21.6712,0.3118,0.4"
+					},
+					Source = Csv.Document(Text.Combine(Lines, "#(lf)"), [Delimiter = ",", QuoteStyle = QuoteStyle.Csv]),
 					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 					EmptyAsNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
 					Types = Table.TransformColumnTypes(EmptyAsNull, {{"scenario_key", type text}, {"scenario", type text}, {"scenario_order", Int64.Type}, {"shipping_paid_by", type text}, {"profit_per_order", type number}, {"break_even_cost_per_click", type number}, {"assumed_cost_per_click", type number}}, "en-US")

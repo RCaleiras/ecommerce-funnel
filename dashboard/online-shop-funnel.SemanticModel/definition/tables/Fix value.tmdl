@@ -1,10 +1,10 @@
 table 'Fix value'
 
-	/// Assumption. Profit in 67 days if 10% fewer visits were lost at this step.
+	/// Assumption. Profit in 67 days if 10% fewer visitors were lost at this step.
 	measure 'Extra profit' = IF(HASONEVALUE(Scenarios[scenario_key]), SUM('Fix value'[extra_profit]))
 		formatString: \$#,0
 
-	/// Orders in 67 days if 10% fewer visits were lost at this step.
+	/// Orders in 67 days if 10% fewer visitors were lost at this step.
 	measure 'Extra orders' = IF(HASONEVALUE(Scenarios[scenario_key]), SUM('Fix value'[extra_orders]))
 		formatString: #,0
 
@@ -48,7 +48,29 @@ table 'Fix value'
 		mode: import
 		source =
 				let
-					Source = Csv.Document(File.Contents(DataFolder & "fix_value.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					// Copied from dashboard/data/fix_value.csv by dashboard/embed_data.py
+					Lines = {
+						"scenario_key,step_order,fix,extra_orders,extra_sales,extra_profit",
+						"Central | Customer,1,Cart,351.73,24254.67,6960.25",
+						"Central | Customer,2,Checkout,169.54,11691.48,3355.05",
+						"Central | Customer,3,Payment details,93.7,6461.23,1854.15",
+						"Central | Shop,1,Cart,351.73,24254.67,4273.04",
+						"Central | Shop,2,Checkout,169.54,11691.48,2059.73",
+						"Central | Shop,3,Payment details,93.7,6461.23,1138.3",
+						"Optimistic | Customer,1,Cart,351.73,24254.67,9395.09",
+						"Optimistic | Customer,2,Checkout,169.54,11691.48,4528.72",
+						"Optimistic | Customer,3,Payment details,93.7,6461.23,2502.77",
+						"Optimistic | Shop,1,Cart,351.73,24254.67,7622.38",
+						"Optimistic | Shop,2,Checkout,169.54,11691.48,3674.21",
+						"Optimistic | Shop,3,Payment details,93.7,6461.23,2030.53",
+						"Pessimistic | Customer,1,Cart,351.73,24254.67,5230.14",
+						"Pessimistic | Customer,2,Checkout,169.54,11691.48,2521.08",
+						"Pessimistic | Customer,3,Payment details,93.7,6461.23,1393.26",
+						"Pessimistic | Shop,1,Cart,351.73,24254.67,587.32",
+						"Pessimistic | Shop,2,Checkout,169.54,11691.48,283.1",
+						"Pessimistic | Shop,3,Payment details,93.7,6461.23,156.46"
+					},
+					Source = Csv.Document(Text.Combine(Lines, "#(lf)"), [Delimiter = ",", QuoteStyle = QuoteStyle.Csv]),
 					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 					EmptyAsNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
 					Types = Table.TransformColumnTypes(EmptyAsNull, {{"scenario_key", type text}, {"step_order", Int64.Type}, {"fix", type text}, {"extra_orders", type number}, {"extra_sales", type number}, {"extra_profit", type number}}, "en-US")

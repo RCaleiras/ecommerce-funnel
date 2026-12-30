@@ -32,4 +32,4 @@ Low and high describe the size of the number, not a bad or a good case. A pessim
 - **The payment fee is a list price.** A large shop would negotiate a lower one.
 - **The 18.1% return rate is our division** of two published totals (USD 102 bn returned, USD 565 bn sold online).
 - **What a return costs to handle is not covered**, only the sale that is undone.
-- Gift cards earn no margin when sold, so they are left out of any margin calculation.
+- Gift cards earn no margin when sold. They are 1% of the sales, too little to matter, so they were not taken out.

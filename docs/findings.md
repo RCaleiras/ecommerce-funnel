@@ -38,13 +38,14 @@ Linking pages to sales by title raised the coverage from 72% to 96% of page view
 An order counts wherever the buyer saw the product, so the rate compares products; it is not a conversion rate.
 
 ## 4. What is each fix worth? (assumption)
-The yardstick is the same for the three steps: losing 1 visit in 10 fewer. It is not a forecast. Values are for the 67 days.
+The yardstick is the same for the three steps: losing 1 visitor in 10 fewer. It is not a forecast. Values are for the 67 days.
+This table counts people and not visits, because someone who leaves three carts is one lost customer (7,812 people left the 8,906 carts).
 
 | Fix | Extra orders | Extra sales | Extra profit, central | Extra profit, full range |
 |---|---|---|---|---|
-| Cart | 398 | USD 27,500 | USD 4,800 to 7,900 | USD 700 to 10,600 |
-| Checkout | 174 | USD 12,000 | USD 2,100 to 3,400 | USD 300 to 4,700 |
-| Payment details | 104 | USD 7,200 | USD 1,300 to 2,100 | USD 200 to 2,800 |
+| Cart | 352 | USD 24,300 | USD 4,300 to 7,000 | USD 600 to 9,400 |
+| Checkout | 170 | USD 11,700 | USD 2,100 to 3,400 | USD 300 to 4,500 |
+| Payment details | 94 | USD 6,500 | USD 1,100 to 1,900 | USD 200 to 2,500 |
 
 The central range goes from "the shop pays for shipping" to "the customer pays".
 
@@ -67,7 +68,7 @@ reach the cart each day.
 | 15% | 2,695 | 31 |
 | 20% | 1,539 | 18 |
 
-The cart fix in question 4 would be an increase of about 15%, so the test takes about six weeks. A fix expected to bring 5% is not worth
+The cart fix in question 4 would be an increase of about 14%, so the test takes about seven weeks. A fix expected to bring 5% is not worth
 testing at this traffic. (5% significance, 80% power; `sql/analysis/01_test_size.sql`.)
 
 ## Recommendation

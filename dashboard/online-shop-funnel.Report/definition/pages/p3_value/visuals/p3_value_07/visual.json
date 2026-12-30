@@ -216,7 +216,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Extra profit if 1 in 10 lost visits were kept'"
+                  "Value": "'Extra profit if 1 in 10 lost visitors were kept'"
                 }
               }
             },

@@ -93,7 +93,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Benchmark cost per click'"
+                  "Value": "'Benchmark click cost'"
                 }
               }
             },
