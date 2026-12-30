@@ -22,6 +22,8 @@ Low and high describe the size of the number, not a bad or a good case. A pessim
 ## Limits
 - **Who pays for shipping is unknown.** The data has no shipping amounts. If the customer pays, the cost to the shop is zero. Results
   must be shown both ways.
+- **The international rows are not used in the results.** Only 44 of the 3,922 orders with a delivery method chose international shipping, and
+  the country in the data is scrambled (`docs/data_quality.md`, problem 11). They stay in the table for reference.
 - **Parcel weight is unknown.** The range goes from a parcel under 1 lb to a medium box. The low and central US values are for the
   nearest zone, so distant customers cost more.
 - **Cost per click is older than the data** (2017 to 2019), and the high value is for text ads, not shopping ads.

@@ -72,3 +72,11 @@ seeds:
         description: What exactly the figure measures.
         data_tests:
           - not_null
+
+  - name: product_aliases
+    description: Products with one name on the page and another on the order. Only the evident cases, matched by hand.
+    columns:
+      - name: page_name
+        data_tests: [unique, not_null]
+      - name: product_name
+        data_tests: [not_null]

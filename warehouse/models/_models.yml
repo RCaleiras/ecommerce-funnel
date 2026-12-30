@@ -1,0 +1,121 @@
+version: 2
+
+models:
+  - name: stg_events
+    description: One row per event, cleaned and named. All 92 days, nothing filtered out.
+    columns:
+      - name: event_date
+        data_tests: [not_null]
+      - name: event_at
+        data_tests: [not_null]
+      - name: visitor_id
+        data_tests: [not_null]
+      - name: session_id
+        data_tests: [not_null]
+      - name: channel
+        description: >
+          As labelled in the data. It does not match other traces of the origin, so do not compare channels (problem 14).
+          Constant inside a visit. "Own site (tracking fault)" is the shop named as its own source.
+          The two "Unknown" groups are kept apart because they behave very differently.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: &channels
+                  - Organic search
+                  - Direct
+                  - Other sites
+                  - Paid search
+                  - Own site (tracking fault)
+                  - Unknown (masked)
+                  - Unknown (deleted)
+      - name: device
+        description: Shows no relation with behaviour, see problem 12. Do not draw conclusions from it.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [desktop, mobile, tablet]
+      - name: is_product_page
+        description: True for a "view_item" with no product list. The others are category pages (problem 2).
+        data_tests: [not_null]
+
+  - name: fct_orders
+    description: One row per order, after removing the ones sent more than once (problem 7).
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: session_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_sessions')
+                field: session_id
+      - name: has_value
+        description: False for the orders recorded with no value. They count as orders but not in the average order (problem 8).
+      - name: shipping_method
+        description: Delivery method chosen. Missing in about 1 of 4 orders.
+
+  - name: fct_sessions
+    description: One row per visit, with the steps it recorded. All 92 days.
+    columns:
+      - name: session_id
+        data_tests: [unique, not_null]
+      - name: is_funnel_period
+        description: True from 2020-11-26, when the cart starts being recorded every day. Funnel questions must filter on it.
+        data_tests: [not_null]
+      - name: visit_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [First visit, Returning]
+
+  - name: fct_abandonments
+    description: One row per visit and step where it stopped, and whether the visitor ordered in the next 14 days.
+    columns:
+      - name: abandonment_id
+        data_tests: [unique, not_null]
+      - name: stopped_at
+        data_tests: [not_null]
+      - name: has_full_follow_up
+        description: True if the data has 14 full days after the stop. Rates must filter on it.
+        data_tests: [not_null]
+
+  - name: fct_product_performance
+    description: One row per product, page views against sales in the funnel period.
+    columns:
+      - name: product_key
+        data_tests: [unique, not_null]
+      - name: product_group
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [apparel, other_products]
+      - name: last_sold_on
+        description: Last sale in all 92 days. Empty if the product seen could not be linked to any sale.
+
+  - name: mart_funnel
+    description: >
+      Visits at each step, in total and by segment. Funnel period only. Only the visit type is a sound segment: channel and device are
+      kept to show that they make no difference (problems 12 and 14).
+    columns:
+      - name: segment
+        data_tests: [unique, not_null]
+
+  - name: mart_order_profit
+    description: ASSUMPTION-BASED. What an average order leaves, by scenario and by who pays for shipping.
+    columns:
+      - name: profit_per_order
+        data_tests: [not_null]
+
+  - name: mart_fix_value
+    description: ASSUMPTION-BASED. Value of losing 10% fewer visits at each step, over the 67 days of the funnel period.
+    columns:
+      - name: extra_profit
+        data_tests: [not_null]
+
+  - name: mart_click_break_even
+    description: ASSUMPTION-BASED. The most a click can cost before a new visitor loses money, by scenario.
+    columns:
+      - name: break_even_cost_per_click
+        data_tests: [not_null]
