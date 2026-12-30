@@ -15,7 +15,8 @@ Details and limits: `docs/findings.md`.
 > Google warns that it holds placeholder values and that its internal consistency is limited. Costs and margins are not in
 > it: where this project uses them, they are assumptions and are labelled as such.
 
-![The dashboard, with its filters in use](docs/images/dashboard.gif)
+## The project in one minute
+<img src="docs/images/animation.gif" width="480" alt="Animation: 61 of every 100 visits with a cart do not reach the checkout, first visits also stop at the checkout, one hat had 888 visits with no sale, and the cart is the first fix to test">
 
 ## Business questions
 1. At which step between seeing a product and paying are most sales lost, and for whom?
@@ -51,6 +52,8 @@ cd warehouse && ../.venv/Scripts/dbt build
 ```
 
 ## Dashboard
+![The dashboard, with its filters in use](docs/images/dashboard.gif)
+
 Open `dashboard/online-shop-funnel.pbip` in Power BI Desktop and press "Refresh now". It needs no account and no settings: the
 aggregated data is inside the project, copied from `dashboard/data/`.
 
