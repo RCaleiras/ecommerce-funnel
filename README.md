@@ -1,5 +1,7 @@
 # Where does an online shop lose sales, and what is each fix worth?
 
+**[Watch the 84-second video](https://rcaleiras.github.io/ecommerce-funnel/video/)** · [Dashboard](#dashboard) · [Findings](docs/findings.md)
+
 **Status:** data quality, dbt models and analysis done (2026-12-30). Power BI dashboard built and checked.
 
 ## Main results
@@ -16,7 +18,9 @@ Details and limits: `docs/findings.md`.
 > it: where this project uses them, they are assumptions and are labelled as such.
 
 ## The project in one minute
-<img src="docs/images/animation.gif" width="480" alt="Animation: 61 of every 100 visits with a cart do not reach the checkout, first visits also stop at the checkout, one hat had 888 visits with no sale, and the cart is the first fix to test">
+[![Projected light on a white model of a shop: 100 trolleys move down a funnel and 25 reach the end, while the ones that stop turn orange](docs/images/video.jpg)](https://rcaleiras.github.io/ecommerce-funnel/video/)
+
+84 seconds, with music and all the text on screen. [Credits](docs/video/CREDITS.md)
 
 ## Business questions
 1. At which step between seeing a product and paying are most sales lost, and for whom?
